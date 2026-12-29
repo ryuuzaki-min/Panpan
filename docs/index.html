@@ -5790,10 +5790,39 @@ function home(){
   screen('home','--mango');Q=null;setTop({home:true});
   const p=P(),lc=['--coral','--mango','--leaf','--sky','--grape','--pink','--teal','--orange'];
   const logo='Pulau Tebak'.split('').map((ch,i)=>ch===' '?'<i class="sp"></i>':'<i style="--c:var('+lc[i%lc.length]+');--r:'+((i%2?1:-1)*(2+i%3))+'deg">'+ch+'</i>').join('');
-  app.innerHTML='<p class="logo-sub">Petualangan Panpan dan Akapan di</p><h1 class="logo" aria-label="Petualangan Panpan dan Akapan di Pulau Tebak">'+logo+'</h1>'
-   +'<section class="hello home"><span class="duo named"><span class="nm">'+mas('idle','','p')+'<small>Panpan</small></span><span class="nm">'+mas('idle','','a')+'<small>Akapan</small></span></span><div class="bubble"><b>Halo, '+esc(p.name)+'!</b><br>Mau main apa hari ini?</div></section>'
+  if(!document.getElementById('home-evolution-style')){
+    const st=document.createElement('style');st.id='home-evolution-style';
+    st.textContent=`
+      .evo-brand{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:0 0 10px;padding:10px 13px;background:linear-gradient(115deg,#FFF8E8,#FFF0C9);border:2.5px solid var(--edge);border-radius:23px;box-shadow:0 4px 0 var(--edge)}
+      .evo-brand-copy{display:flex;flex-direction:column;line-height:1.03;min-width:0}
+      .evo-brand-copy .eyebrow{font-size:.7rem;letter-spacing:.14em;font-weight:800;color:var(--muted)}
+      .evo-brand-copy strong{font-size:clamp(1.25rem,5.7vw,1.8rem);font-weight:800;white-space:nowrap;letter-spacing:-.035em}
+      .evo-brand-copy strong i{font-style:normal;color:#E58B61}
+      .evo-brand-copy small{font:600 .74rem var(--read);color:var(--muted);margin-top:3px}
+      .evo-world{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:83px;padding:6px 9px;background:#DDF1E3;border:2px solid #8DBB9A;border-radius:16px;box-shadow:0 3px 0 #8DBB9A}
+      .evo-world span{font-size:1.35rem;line-height:1.1}.evo-world b{font-size:.82rem;font-weight:800}.evo-world small{font:600 .62rem var(--read);color:var(--muted);text-align:center}
+      .evo-hello{align-items:center!important;gap:9px!important;margin:0 0 12px!important;padding:9px 11px;background:rgba(255,255,255,.72);border:2px solid rgba(144,141,180,.55);border-radius:22px}
+      .evo-hello .duo{display:flex;align-items:flex-end;gap:1px;flex:none}.evo-hello .duo .mas{width:clamp(53px,16vw,75px);height:auto}
+      .evo-hello .duo .nm{display:flex;flex-direction:column;align-items:center}.evo-hello .duo .nm small{font-size:.62rem;color:var(--muted);line-height:1}
+      .evo-hello .bubble{flex:1;min-width:0;max-width:none;margin:0;padding:8px 11px;font-size:.96rem;border-radius:18px}.evo-hello .bubble:before{display:none}.evo-hello .bubble b{font-size:1.08rem}
+      .evo-start{display:flex;align-items:center;gap:8px;margin:0 2px 10px;padding:7px 11px;background:#FFF6DA;border:2px dashed #D7B96E;border-radius:15px;font-size:.94rem;font-weight:800}
+      .evo-start span{font-size:1.15rem}.evo-section-title{display:flex;align-items:center;justify-content:space-between;margin:12px 3px 8px}
+      .evo-section-title b{font-size:1.06rem;font-weight:800}.evo-section-title small{font:600 .7rem var(--read);color:var(--muted)}
+      .evo-home .seks{gap:12px 9px}.evo-home .sek{min-height:116px;padding:8px 3px 9px;border-radius:21px;box-shadow:0 4px 0 var(--edge)}
+      .evo-home .sek .art{height:63px}.evo-home .sek .art svg{height:63px}.evo-home .sek b{font-size:1rem}
+      @media(min-width:600px){.evo-brand{padding:14px 18px}.evo-hello{padding:12px 16px}.evo-home .seks{grid-template-columns:repeat(4,1fr)}.evo-home .sek{min-height:130px}.evo-home .sek .art,.evo-home .sek .art svg{height:74px}}
+      @media(max-width:360px){.evo-brand{padding:9px}.evo-world{min-width:74px;padding:5px}.evo-brand-copy strong{font-size:1.22rem}.evo-hello{padding:7px}.evo-hello .duo .mas{width:49px}}
+    `;
+    document.head.appendChild(st);
+  }
+  app.innerHTML='<div class="evo-home">'
+   +'<section class="evo-brand" aria-label="Petualangan Panpan dan Akapan"><div class="evo-brand-copy"><span class="eyebrow">PETUALANGAN</span><strong>Panpan <i>&</i> Akapan</strong><small>Dunia kecil penuh penemuan</small></div><div class="evo-world"><span aria-hidden="true">🏝️</span><b>Pulau Tebak</b><small>Dunia belajar & bermain</small></div></section>'
+   +'<section class="hello home evo-hello"><span class="duo named"><span class="nm">'+mas('idle','','p')+'<small>Panpan</small></span><span class="nm">'+mas('idle','','a')+'<small>Akapan</small></span></span><div class="bubble"><b>Halo, '+esc(p.name)+'!</b><br>Mau menjelajah apa hari ini?</div></section>'
    +(p.umur?'':'<button class="btn sm umin" data-a="umurin">Orang tua: pilih umur '+esc(p.name)+'</button>')
-   +'<div class="seks">'+GRP.filter(gr=>WORLDS.some(w=>w.g===gr[0]&&adaU(w))).map(gr=>{const n=WORLDS.filter(w=>w.g===gr[0]).reduce((a,w)=>a+worldStars(w.id),0);return '<button class="sek" data-a="sek" data-id="'+gr[0]+'" style="--c:var('+gr[3]+')" aria-label="'+gr[1]+'. '+gr[2]+'"><span class="art">'+gam25(gr[0])+'</span><b>'+(gr[0]==='l'?'Lawas':gr[0]==='m'?'Bersama':gr[1])+'</b>'+(n?'<i class="pill">'+star(true)+n+'</i>':'')+'</button>'}).join('')+'</div>';
+   +'<div class="evo-start"><span aria-hidden="true">✨</span>Petualangan baru menunggumu. Pilih dunia untuk mulai!</div>'
+   +'<div class="evo-section-title"><b>🧭 Dunia petualangan</b><small>Temukan permainan favoritmu</small></div>'
+   +'<div class="seks">'+GRP.filter(gr=>WORLDS.some(w=>w.g===gr[0]&&adaU(w))).map(gr=>{const n=WORLDS.filter(w=>w.g===gr[0]).reduce((a,w)=>a+worldStars(w.id),0);return '<button class="sek" data-a="sek" data-id="'+gr[0]+'" style="--c:var('+gr[3]+')" aria-label="'+gr[1]+'. '+gr[2]+'"><span class="art">'+gam25(gr[0])+'</span><b>'+(gr[0]==='l'?'Lawas':gr[0]==='m'?'Bersama':gr[1])+'</b>'+(n?'<i class="pill">'+star(true)+n+'</i>':'')+'</button>'}).join('')+'</div>'
+   +'</div>';
   cekHari();
 }
 /* Permainan yang isinya cuma satu (di tahap ini) langsung dimulai, tanpa layar pilihan. */
